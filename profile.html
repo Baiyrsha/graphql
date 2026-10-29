@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Профиль студента школы 01 с GraphQL-статистикой">
+  <title>Профиль — 01 Profile</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="profile-page">
+  <header class="topbar">
+    <a class="brand" href="./profile.html" aria-label="01 Profile — на главную">
+      <span class="brand__mark">01</span>
+      <span class="brand__text">Profile</span>
+    </a>
+    <div class="topbar__user">
+      <span id="user-login" class="topbar__login">…</span>
+      <button id="logout-button" class="button button--ghost" type="button">Выйти</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="loading-state" class="state-card" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <div>
+        <h1>Загружаем профиль</h1>
+        <p class="muted">Запрашиваем данные из GraphQL API…</p>
+      </div>
+    </section>
+
+    <section id="error-state" class="state-card state-card--error hidden" role="alert">
+      <div>
+        <h1>Не удалось загрузить данные</h1>
+        <p id="error-message" class="muted"></p>
+        <button id="retry-button" class="button button--primary" type="button">Повторить</button>
+      </div>
+    </section>
+
+    <div id="profile-content" class="hidden">
+      <section class="hero">
+        <div class="hero__main">
+          <p class="eyebrow">Профиль студента</p>
+          <h1 id="profile-title">Студент</h1>
+          <p id="profile-subtitle" class="muted">—</p>
+        </div>
+        <div class="xp-badge" aria-label="Общий опыт">
+          <span id="total-xp" class="xp-badge__value">0</span>
+          <span class="xp-badge__label">XP всего</span>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Ключевые показатели">
+        <article class="stat-card">
+          <p class="stat-card__label">Уровень</p>
+          <strong id="stat-level" class="stat-card__value">—</strong>
+          <span class="stat-card__hint">оценка по накопленному XP</span>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card__label">Аудит-ratio</p>
+          <strong id="stat-audit-ratio" class="stat-card__value">—</strong>
+          <span id="stat-audit-hint" class="stat-card__hint">проведено / получено</span>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card__label">Успешность</p>
+          <strong id="stat-pass-rate" class="stat-card__value">—</strong>
+          <span id="stat-pass-hint" class="stat-card__hint">pass / fail по результатам</span>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card__label">Проекты</p>
+          <strong id="stat-projects" class="stat-card__value">—</strong>
+          <span class="stat-card__hint">уникальных проектов с XP</span>
+        </article>
+      </section>
+
+      <section class="charts-grid" aria-label="Статистика">
+        <article class="chart-card chart-card--wide">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Прогресс</p>
+              <h2>XP во времени</h2>
+            </div>
+            <span class="chip" id="chart-xp-time-total">0 XP</span>
+          </div>
+          <div id="chart-xp-time" class="chart"></div>
+        </article>
+
+        <article class="chart-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Распределение</p>
+              <h2>XP по проектам</h2>
+            </div>
+          </div>
+          <div id="chart-xp-projects" class="chart"></div>
+        </article>
+
+        <article class="chart-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Результаты</p>
+              <h2>Pass / Fail</h2>
+            </div>
+          </div>
+          <div id="chart-pass-fail" class="chart"></div>
+        </article>
+
+        <article class="chart-card chart-card--wide">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Сообщество</p>
+              <h2>Аудиты</h2>
+            </div>
+            <span class="chip" id="chart-audit-total">0 аудитов</span>
+          </div>
+          <div id="chart-audits" class="chart"></div>
+        </article>
+      </section>
+
+      <section class="table-card" aria-labelledby="results-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">История</p>
+            <h2 id="results-title">Последние результаты</h2>
+          </div>
+          <span id="results-count" class="chip">0</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Проект</th>
+                <th scope="col">Тип</th>
+                <th scope="col">Дата</th>
+                <th scope="col">Статус</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+        <p id="results-empty" class="empty-state hidden">Результатов пока нет.</p>
+      </section>
+
+      <footer class="footer">
+        <p>Данные получены из GraphQL API школы 01. JWT не передаётся третьим лицам.</p>
+      </footer>
+    </div>
+  </main>
+
+  <script type="module" src="./js/profile.js"></script>
+</body>
+</html>

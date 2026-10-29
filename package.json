@@ -1,0 +1,11 @@
+{
+  "name": "01-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Профиль студента школы 01 на GraphQL и SVG",
+  "scripts": {
+    "dev": "npx serve .",
+    "test": "node --test tests/*.test.js"
+  }
+}
